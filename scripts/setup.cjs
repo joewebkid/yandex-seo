@@ -2,7 +2,9 @@
 const {createInterface} = require('node:readline');
 const {join, dirname} = require('node:path');
 const {homedir} = require('node:os');
-const {existsSync} = require('node:fs');
+const {existsSync, cpSync, mkdirSync} = require('node:fs');
+const custom = process.env.CODEX_HOME && join(process.env.CODEX_HOME,'skills');
+const canonical = join(homedir(),'.agents','skills');
 const {spawnSync} = require('node:child_process');
 
 async function choose() {
@@ -25,17 +27,22 @@ async function choose() {
       console.log(msg('Local Browser requires Windows. Use another connected browser or exports.',
         'Local Browser работает в Windows. Используйте другой подключённый браузер или выгрузки.'));
     const names = browser ? ['yandex-seo','local-browser'] : ['yandex-seo'];
-    const pending = names.filter(name => !['.agents','.codex'].some(dir =>
-      existsSync(join(homedir(),dir,'skills',name,'SKILL.md'))));
+    const pending = names.filter(name => ![canonical,join(homedir(),'.codex','skills'),custom]
+      .some(dir => dir && existsSync(join(dir,name,'SKILL.md'))));
     const ok = !pending.length || /^(yes|y|да|д)$/i.test(await ask(
       msg('Install for Codex in all projects: ','Установить для Codex во всех проектах: ')+
       pending.map(n=>'joewebkid/'+n).join(', ')+'? [y/N]'));
-    return {msg,ru,mode,browser,pending,ok};
+    const extra = custom && custom !== canonical ? names.filter(name =>
+      !existsSync(join(custom,name)) && (pending.includes(name) || existsSync(join(canonical,name,'SKILL.md')))) : [];
+    const copy = ok && extra.length && /^(yes|y|д|да)$/i.test(await ask(msg(
+      'Custom CODEX_HOME. Also copy to its skills folder? Skip if already visible.',
+      'Задан CODEX_HOME. Скопировать также в его папку skills? Пропустите, если навыки уже видны.')+' [y/N]'));
+    return {msg,ru,mode,browser,pending,ok,copy,extra};
   } finally { input.close(); }
 }
 
 async function main(){
-  const {msg,ru,mode,browser,pending,ok} = await choose();
+  const {msg,ru,mode,browser,pending,ok,copy,extra} = await choose();
   if (!ok) return;
   for (const name of pending) {
     const args = ['--yes','--package=skills@1.11.0','--','skills','add','joewebkid/'+name,
@@ -47,6 +54,15 @@ async function main(){
       spawnSync('npx',args,{stdio:'inherit'});
     if (result.status !== 0 || !existsSync(join(homedir(),'.agents','skills',name,'SKILL.md')))
       throw Error('Check installation: '+name);
+  }
+  if (copy) {
+    mkdirSync(custom,{recursive:true});
+    for (const name of extra) {
+      const target=join(custom,name);
+      if (existsSync(target)) continue;
+      cpSync(join(canonical,name),target,{recursive:true,errorOnExist:true,force:false});
+      console.log(msg('Copied: ','Скопировано: ')+name);
+    }
   }
   if (!pending.length) console.log(msg('Keeping existing skills.','Существующие навыки сохранены.'));
   console.log(msg('Open a new Codex session and paste:','В новой сессии Codex отправьте запрос:'));

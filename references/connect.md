@@ -51,3 +51,7 @@ python scripts/yandex.py search --host https:example.org:443 --by url --limit 20
 The [helper](../scripts/yandex.py) returns JSON. Visits use last-source attribution for Yandex organic search. Search returns one Webmaster monitoring page for the dates supplied by that service. Use `--by query` for queries and page through results using `--offset`. Check coverage, dates and sampling before reporting. This helper does not fetch Wordstat or Alice AI reports. Use the interface or exports for those.
 
 For HTTP 401 or 403, verify the token, permissions and selected property. For 429, wait before retrying. Do not send tokens to third parties.
+
+## Discovery
+
+Restart Codex in the target project. If a custom CODEX_HOME hides global skills, rerun the wizard and opt into copying to `CODEX_HOME/skills`. It skips existing folders. Copies update separately. For project-only installation use `npx skills add joewebkid/yandex-seo -a codex` in the project root.
