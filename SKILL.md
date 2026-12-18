@@ -1,21 +1,22 @@
 ---
 name: yandex-seo
-description: Диагностируй органический поиск Яндекса для российских сайтов. Используй для SEO-аудита, падения видимости или трафика, индексации, региональности, анализа выгрузок Вебмастера, поисковых конверсий в Метрике и видимости в Алисе AI. Задачи только по рекламе в Директе веди через инструменты Директа.
+description: Audit organic search performance in Yandex for Russian websites. Use for traffic or visibility drops, indexing, regional targeting, Yandex Webmaster exports, search conversions in Yandex Metrica and visibility in Alice AI. Route advertising-only requests to Yandex Direct tools.
 ---
 
-# SEO под Яндекс
+# Yandex SEO
 
-Сначала сверяй сайт, версию хоста, целевой регион, период и смысл целевого действия с задачей и материалами проекта. Учитывай дневник релизов, семантику и предыдущие отчёты, если они относятся к вопросу. Идентификаторы счётчика и хоста проверяй по данным источника, особенно при общей учётной записи.
+Respond in the user's language. Preserve the original report names, column labels and goal names when referencing Yandex data.
 
-- Для отчёта, падения трафика или работы с выгрузкой открой [Метрику и Вебмастер](references/search-data.md). Вебмастер показывает видимость и индексацию, Метрика — визиты и цели. Раздельно показывай органику Яндекса, Директ и другие источники, когда они нужны в отчёте.
-- Для технической проверки, региональности, контента и конкурентов открой [проверки сайта](references/site-audit.md). Различай опубликованную страницу и черновик CMS.
-- Для Алисы AI бери показатель из Вебмастера при наличии доступа. Указывай период и смысл доли упоминаний. Зафиксированное упоминание при ручной проверке относится к конкретному запросу и моменту проверки. [Справка Яндекса](https://yandex.ru/support/webmaster/ru/service/alice-answers)
+Confirm the website, host variant, target region, reporting period and definition of a conversion against the task and project materials. Consult relevant release notes, keyword lists and earlier reports. Verify the counter and host IDs against the source, especially when an account covers multiple sites.
 
-## Примеры проверок
+- For reporting, traffic drops or export analysis, read [Metrica and Webmaster](references/search-data.md). Use Webmaster for search visibility and indexing, and Metrica for visits and goals. Report Yandex organic search, Yandex Direct and other relevant channels separately.
+- For technical checks, regional targeting, content and competitor analysis, read the [site audit guide](references/site-audit.md). Distinguish published pages from CMS drafts.
+- For Alice AI visibility, use the Webmaster metric when available. Specify the reporting period and explain what the share of mentions measures. A manual observation applies only to the query and time checked. See [Yandex Help](https://yandex.ru/support/webmaster/ru/service/alice-answers).
 
-Для сайта услуг сопоставь статьи с посадочными страницами и целями обращений. Для магазина разделяй просмотр карточки, оформление заказа и подтверждённую продажу.
+## Example checks
 
-В результате указывай, что проверено и на каких URL или отчётах это видно, какова вероятная причина и каким наблюдением её можно подтвердить. Приоритизируй конкретные правки по влиянию на индексируемость, клики и целевые действия. Изменения в CMS, публикацию, переобход и смену целей выполняй только в рамках запроса пользователя.
+For service websites, map articles to landing pages and inquiry goals. For online stores, distinguish product page views, orders placed and confirmed sales.
 
-Адаптировано из [claude-yandex-seo](https://github.com/rdsolod-ui/claude-yandex-seo/tree/999b0d88f5d0cc1a0ca44a08a0a1b2f6eb3b0909/skills/yandex-seo) по [лицензии MIT](LICENSE).
+## Report findings
 
+Describe what you checked and cite the relevant URLs or reports. Identify the likely cause and the observation that would confirm it. Prioritize specific fixes by their expected impact on indexability, clicks and conversions. Edit the CMS, publish pages, request recrawls or change goals only within the scope of the user's request.
