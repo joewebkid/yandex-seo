@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yandex SEO"
+  short_description: "Compare search traffic, inspect indexing and check conversions"
+  default_prompt: "Use $yandex-seo to check available data sources and investigate my site's Yandex organic traffic."

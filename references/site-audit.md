@@ -1,18 +1,19 @@
-# Проверки сайта
+**English** · [Русский](site-audit.ru.md) · [Yandex SEO](../README.md)
 
-## Индексация и переезды
+# Site audit and competitors
 
-- Для выборки важных URL зафиксируй исходный адрес, цепочку перенаправлений, конечный код, доступность по robots.txt, мета robots и X-Robots-Tag, canonical, присутствие в sitemap и видимые внутренние ссылки. Проверь, что целевой canonical сам доступен и соответствует содержимому. Если известен статус URL в Вебмастере, сохрани точную формулировку и дату проверки.
-- Для sitemap проверь коды ответа, формат, хост и доступность указанных URL. Для `Clean-param` выясни, меняет ли параметр ассортимент, содержимое или регион, прежде чем объединять URL. Для переезда проверь постраничные перенаправления, ссылки и canonical на конечный адрес. Отправка на переобход и IndexNow означают уведомление поисковой системы. Включение URL в выдачу проверяй отдельно.
-- По одному публичному запросу вида `site:` не определяй полноту индексации. Ограничения ищи в диагностике Вебмастера и называй по указанной там причине. Метрики поведения из Метрики используй для анализа UX и гипотез, а ИКС — для оценки качества в динамике.
+## Indexing and migrations
 
-[Страницы в поиске](https://yandex.ru/support/webmaster/ru/service/searchable) · [Sitemap](https://yandex.ru/support/webmaster/ru/controlling-robot/sitemap) · [ИКС и ранжирование](https://webmaster.yandex.ru/blog/iks-update)
+For each important public URL record the original address, redirects, final status, robots.txt rules, meta robots, X-Robots-Tag, canonical, sitemap entry and internal links. Check that the canonical target is accessible and matches the content. Record the exact Webmaster status and date when available.
 
-## Публичные страницы и конкуренты
+Check sitemap format, host and listed URLs. Before recommending Clean-param, confirm that a parameter does not change content, region or inventory. For migrations, verify page-level redirects, internal links and final canonicals. Check indexing separately from recrawl and IndexNow submissions. A single site search cannot establish coverage.
 
-- Для списка публичных URL используй Scrapling. Начинай с HTTP и CSS-селекторов. Если нужный блок создаёт JavaScript, используй рендеринг. Проверяй, что получена целевая страница, и сохраняй URL, HTTP-статус, выбранные поля и дату. При различии HTML, отрисованной страницы и сниппета указывай, откуда взято каждое поле.
-- Сопоставляй конкурентов одного региона и интента. Для услуг сравни полноту ответа, цены и условия, контакты, доказательства компетентности и следующий шаг. Для каталогов добавь наличие, доставку, оплату и полноту карточки. Группировка по разделам и вложенности URL помогает увидеть, какие типы страниц у конкурента покрывают спрос. Видимость разделов оценивай по данным соответствующего источника. Простой обход сайта даёт структуру, а выгрузка Keys.so — оценку видимости в рамках её региона и периода.
-- Подтверждай регион данными Вебмастера или Яндекс Бизнеса, содержимым сайта и географией запроса. Для сниппетов сверяй фактический текст в выдаче и отдельно HTML `<title>`. Советы по Алисе привязывай к конкретному вопросу и полезному содержимому проверяемой страницы.
+## Public pages
 
-[Справка о региональности](https://yandex.ru/support/webmaster/ru/site-geography/site-region) · [Идея анализа структуры Slug Analyzer](https://github.com/seo-stuff/slug-analyzer) · [Видимость в Алисе AI](https://yandex.ru/support/webmaster/ru/service/alice-answers)
+Use an available browser or page reader, or Scrapling if installed. Inspect rendered content when JavaScript changes the relevant fields. Record the URL, status when known, checked fields and date. Distinguish source HTML, rendered content and search snippets. Report limitations if a page is inaccessible.
 
+## Regional relevance and competitors
+
+Compare pages serving the same intent and region. Check service scope, pricing, evidence, contacts and next steps. For stores, add availability, delivery, payment and product details. A page inventory shows structure. A visibility estimate needs a source, region and period. Check geography against Webmaster or Yandex Business, site content and query location.
+
+For Alice AI, report the exact mention metric and date range shown in Webmaster. Keep manual observations specific to the query and time checked. Relate proposed content changes to a reader question. Use [traffic and conversion data](search-data.md) to prioritize checks.

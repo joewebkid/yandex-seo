@@ -1,0 +1,21 @@
+{
+  "name": "joewebkid-yandex-seo",
+  "private": true,
+  "version": "1.0.0",
+  "bin": {
+    "setup-yandex-seo": "scripts/setup.cjs"
+  },
+  "files": [
+    "SKILL.md",
+    "agents",
+    "references",
+    "scripts",
+    "examples",
+    "README.ru.md",
+    "LICENSE",
+    "SKILL.ru.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

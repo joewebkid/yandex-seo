@@ -1,24 +1,24 @@
-# Метрика, Вебмастер и выгрузки
+**English** · [Русский](search-data.ru.md) · [Yandex SEO](../README.md)
 
-## Источники и доступ
+# Traffic and conversions
 
-- **Метрика.** В MCP `yandex_direct_metrika` используй `yandex_projects_list` и `yandex_metrika_counters_list`. Сверь домен, передай `project` и `ids` в отчёт явно. У проекта может отсутствовать счётчик по умолчанию. При необходимости сверь название и назначение цели через `yandex_metrika_goals_list`.
-- **Органика Яндекса.** Для отчёта с моделью «Последний источник» используй `yandex_metrika_stat_data` или `yandex_metrika_stat_bytime` с фильтром `ym:s:lastTrafficSource=='organic' AND ym:s:lastSearchEngineRoot=='yandex'`. При сравнении с предыдущими отчётами проверь, какая модель атрибуции там применялась. Для поиска расхождений начни с визитов по дням и посадочным. [Группировки поиска](https://yandex.ru/dev/metrika/ru/stat/attributes/visitssource_/search)
-- **Вебмастер.** Для показов, кликов, CTR, средней позиции и статусов URL используй доступный кабинет, его выгрузку или официальный API с существующим разрешённым доступом. На Tilda `get_yandex_webmaster_status` сообщает статус интеграции проекта. Статусы конкретных URL и статистику запросов получай из Вебмастера. При отсутствии данных продолжи по доступным источникам и пометь пробел в выводах. [API Вебмастера](https://yandex.ru/dev/webmaster/doc/ru/concepts/getting-started)
+[Connections](connect.md) · [CSV walkthrough](example.md)
 
-## Падение трафика или конверсий
+Use Webmaster for search impressions, clicks, CTR, average position and indexing. Metrica measures visits and goal activity. Wordstat estimates demand in a selected region. A CMS integration status cannot establish whether a URL is indexed.
 
-1. Сравни полные периоды одинаковой длины с сопоставимыми днями недели, регионом, устройствами, хостом и сегментом. При сезонности добавь сравнение с прошлым годом, если оно доступно. Проверь полноту выгрузки, семплирование Метрики и изменения в счётчике, целях или согласии на их работу.
-2. Найди страницы и запросы с наибольшей потерей кликов. Сверь динамику показов, CTR и позиции отдельно. Падение показов при стабильной позиции требует проверки спроса, охвата запросов и доступности URL. Падение CTR при сравнимой позиции требует проверки сниппета и изменений выдачи.
-3. Проверь затронутые посадочные по данным индексации и опубликованному HTML. Сопоставь дату начала изменений с релизами, редиректами, robots.txt и canonical. Изменение только в Яндексе само по себе не определяет причину.
-4. Если клики и визиты расходятся, проверь атрибуцию, редиректы и работу счётчика. Если визиты стабильны, а целей меньше, проверь событие и форму, затем качество трафика и состояние посадочной. Достижение цели, уникальный визит с целью, заявка и продажа — разные показатели. Данные CRM используй для подтверждённых заявок и продаж, если они входят в задачу.
+## Compare periods
 
-## Сводка выгрузок и связка «запрос — URL»
+1. Match the host, region, device, segment, weekday mix and complete date range. Check seasonality against the prior year if possible. Check export limits, sampling, consent changes, counter and goal history.
+2. Identify the largest click losses by URL or query. Inspect impressions, CTR and position separately. If impressions fall at stable positions, check demand, coverage and URL availability. For a CTR drop at comparable positions, inspect snippets and search results.
+3. Check affected pages against [indexing and release history](site-audit.md). A drop confined to Yandex cannot identify the cause by itself.
+4. If clicks and visits diverge, check attribution, redirects and tracking. If visits hold steady but conversions drop, check goal events and the form before assessing traffic quality. Distinguish goal completions, visits with a goal, accepted leads and confirmed sales. Use CRM evidence for the last two.
 
-- Определи разрез по колонкам. Сохрани исходные значения, дату, фильтры, хост, регион, устройство и покрытие. Покажи вклад URL или запросов в изменение кликов, отдельно выдели строки с высоким числом показов и слабым CTR.
-- Считай CTR периода как сумму кликов, делённую на сумму показов. При нуле показов оставь CTR пустым. Для позиции предпочитай итог Вебмастера за период. Если доступны только дневные позиции и соответствующие показы, допустима оценка, взвешенная по показам. Отсутствие наблюдения помечай явно и обходи при расчёте позиции.
-- Храни связь запроса с посадочной только при наличии соответствующего разреза в источнике. В API Мониторинга отчёт строится по запросу или по URL, а `popular_complementary_indicator` содержит один популярный связанный элемент. Для проверки конкретной страницы запроси разрез `QUERY` с фильтром URL и проверь охват. Два независимых отчёта по запросам и страницам сами по себе не восстанавливают связи.
-- Кластеры собирай по интенту и подходящей посадочной. Несколько URL по одному запросу — повод проверить историю и интенты. Для каннибализации ищи устойчивую конкуренцию страниц и наблюдаемый эффект.
+## Access and attribution
 
-[Мониторинг поисковых запросов в API](https://yandex.ru/dev/webmaster/doc/ru/reference/host-query-analytics) · [Идея сводки Query Monitoring Analyzer](https://github.com/seo-stuff/Queries-Monitoring-Analyzer)
+Use only available, authorized tools. With the optional `yandex_direct_metrika` connector, check `yandex_projects_list`, `yandex_metrika_counters_list` and `yandex_metrika_goals_list` when available. Specify project and counter explicitly. For last-source reporting use `ym:s:lastTrafficSource=='organic' AND ym:s:lastSearchEngineRoot=='yandex'` with a supported report. Match earlier attribution before comparing. Start with daily visits and landing pages.
 
+## Aggregation
+
+Compute CTR from total clicks divided by total impressions. Leave it undefined for zero impressions. Prefer Webmaster's position for the period. If necessary, estimate from daily positions weighted by matching impressions, excluding missing positions and their weights. Label estimates.
+
+Keep query-to-URL relationships only where the source provides them. The monitoring API reports by query or URL. Its `popular_complementary_indicator` is one related item. For a specific page request queries filtered to that URL and check coverage. Independent lists cannot reconstruct the full mapping. Multiple URLs for a query warrant further checks. Look for sustained competition and measurable effects before diagnosing cannibalization.
