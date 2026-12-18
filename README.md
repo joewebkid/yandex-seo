@@ -1,9 +1,15 @@
-# yandex-seo
+**English** | [Русский](README.ru.md)
 
-Аудит органического поиска Яндекса по данным Вебмастера и Метрики. Адаптация [claude-yandex-seo](https://github.com/rdsolod-ui/claude-yandex-seo) для Codex. См. LICENSE.
+# Yandex SEO
 
-## Установка
+Audit organic search performance using Yandex Webmaster and Metrica. Compare impressions, clicks and visits to investigate traffic drops. Adapted for Codex from [claude-yandex-seo](https://github.com/rdsolod-ui/claude-yandex-seo) under the [MIT license](LICENSE).
 
-Скопируйте папку репозитория в `~/.codex/skills/yandex-seo`, сохранив структуру файлов. В новой сессии Codex вызовите `$yandex-seo` и опишите задачу.
+## Installation
 
-[Инструкции навыка](SKILL.md)
+Copy the repository contents into `~/.codex/skills/yandex-seo/`, keeping the directory structure intact. Start a new Codex session.
+
+## Example
+
+> `$yandex-seo` Compare the two Webmaster exports and identify the pages that lost the most clicks.
+
+[Skill instructions (in Russian)](SKILL.md)
