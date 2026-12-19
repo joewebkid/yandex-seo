@@ -34,6 +34,14 @@ class TestSkill(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read(p,"url")
 
+    def test_totals(self):
+        with TemporaryDirectory() as folder:
+            p = Path(folder)/"data.csv"
+            for label in ["Итого:", "ВСЕГО :", "Total:", "Grand total", "Итого: 2"]:
+                p.write_text("URL;Показы;Клики\n/page;100;5\n"+label+";100;5", encoding="utf8")
+                with self.assertRaisesRegex(ValueError, "remove totals"):
+                    read(p,"url")
+
     def test_search_request(self):
         calls=[]
         def fake(*args):

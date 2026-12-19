@@ -6,6 +6,16 @@ Which pages lost clicks? Did visitors stop arriving, or did the contact form sto
 
 [Choose a connection](references/connect.md) · [Try the sample](references/example.md) · [Run a site audit](references/site-audit.md)
 
+## Shared installer
+
+[Choose one installation method](https://github.com/joewebkid/codex-skills). Git, Codex CLI, Node.js 22.16+.
+
+```sh
+npx github:joewebkid/codex-skills install yandex-seo --en
+```
+
+Analyze exports offline or connect your own Yandex account. Local Browser is optional.
+
 ## Quick start
 
 With Git and Node.js 20+ installed, run the interactive installer in a terminal.

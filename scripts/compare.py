@@ -33,7 +33,7 @@ def read(path, by):
             if len(row) != len(headers):
                 raise ValueError(f"{path}:{rows.line_num}: unexpected column count")
             key, *numbers = (row[i].strip() for i in indexes)
-            if not key or key.casefold() in {"total", "итого", "всего"}:
+            if not key or re.fullmatch(r"(?:grand total|totals?|итого|всего|итог|сумма)(?:\s*[:：].*)?", key.casefold()):
                 raise ValueError(f"{path}:{rows.line_num}: remove totals or missing keys")
             counts = result.setdefault(key, [0, 0])
             for i, number in enumerate(numbers):

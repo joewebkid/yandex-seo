@@ -6,6 +6,16 @@
 
 [Выбрать подключение](references/connect.ru.md) · [Проверить на примере](references/example.ru.md) · [Провести аудит](references/site-audit.ru.md)
 
+## Единый установщик
+
+[Выберите один способ установки](https://github.com/joewebkid/codex-skills/blob/main/README.ru.md). Git, Codex CLI, Node.js 22.16+.
+
+```sh
+npx github:joewebkid/codex-skills install yandex-seo --ru
+```
+
+Анализ выгрузок без подключения или работа с вашим аккаунтом Яндекса. Local Browser по желанию.
+
 ## Быстрый старт
 
 Если установлены Git и Node.js 20 или новее, запустите мастер в терминале.
